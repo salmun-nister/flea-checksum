@@ -1,0 +1,21 @@
+#!/usr/bin/python3
+"""Flea menu-action plugin entrypoint for checksum calculation and verification."""
+
+import os
+import sys
+
+sys.dont_write_bytecode = True
+
+_PLUGIN_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _PLUGIN_ROOT not in sys.path:
+    sys.path.insert(0, _PLUGIN_ROOT)
+
+from flea_checksum.protocol import ProtocolServer
+
+
+def main() -> int:
+    return ProtocolServer().serve()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "salmun-nister.flea-checksum",
+  "name": "Checksum",
+  "version": "0.1.0",
+  "author": "salmun-nister",
+  "license": "MIT",
+  "description": "Calculate and verify file checksums from the file menu.",
+  "kinds": [
+    "menu-action"
+  ],
+  "entryPoints": {
+    "run": "bin/flea-checksum"
+  },
+  "menuActions": [
+    {
+      "id": "calculate",
+      "label": "Calculate Checksum",
+      "glyph": "hash",
+      "when": {
+        "minItems": 1,
+        "maxItems": 512,
+        "folders": false
+      }
+    },
+    {
+      "id": "verify-file",
+      "label": "Verify Checksum File",
+      "glyph": "check",
+      "when": {
+        "minItems": 1,
+        "maxItems": 512,
+        "folders": false
+      }
+    },
+    {
+      "id": "verify-input",
+      "label": "Verify Against Checksum",
+      "glyph": "checkmark",
+      "when": {
+        "minItems": 1,
+        "maxItems": 512,
+        "folders": false
+      },
+      "input": {
+        "key": "checksum",
+        "title": "Verify Against Checksum",
+        "label": "Checksum or checksum file path",
+        "submit": "Verify",
+        "placeholder": "Hex digest, sum line, or /path/to/SHA256SUMS",
+        "maxChars": 4096
+      }
+    }
+  ],
+  "access": [
+    "selection",
+    "folder",
+    "notify",
+    "exec:notify-send",
+    "exec:wl-copy"
+  ],
+  "schema": [
+    {
+      "key": "algorithm",
+      "label": "Default algorithm",
+      "type": "choice",
+      "options": [
+        { "value": "sha256", "label": "SHA-256" },
+        { "value": "sha512", "label": "SHA-512" },
+        { "value": "sha1", "label": "SHA-1" },
+        { "value": "md5", "label": "MD5" },
+        { "value": "blake2b", "label": "BLAKE2b" }
+      ],
+      "defaultValue": "sha256",
+      "hint": "Used when calculating checksums or when an input hash format is ambiguous."
+    },
+    {
+      "key": "copyToClipboard",
+      "label": "Copy calculated checksum",
+      "type": "boolean",
+      "defaultValue": true,
+      "hint": "Copies calculated checksums to the clipboard using wl-copy."
+    },
+    {
+      "key": "notify",
+      "label": "Show desktop notifications",
+      "type": "boolean",
+      "defaultValue": true,
+      "hint": "Shows per-file results in a desktop notification via notify-send."
+    },
+    {
+      "key": "ignoreMissing",
+      "label": "Ignore missing files in checksum manifests",
+      "type": "boolean",
+      "defaultValue": true,
+      "hint": "Allows absent entries when verifying a checksum file if at least one listed file matches."
+    },
+    {
+      "key": "autoFindChecksumFile",
+      "label": "Auto-find checksum file in folder",
+      "type": "boolean",
+      "defaultValue": true,
+      "hint": "When Verify Checksum File is run on a regular file, look for a matching sidecar or checksum file in the same folder."
+    },
+    {
+      "key": "timeoutSec",
+      "label": "Request timeout",
+      "type": "integer",
+      "min": 5,
+      "max": 26,
+      "step": 1,
+      "defaultValue": 24,
+      "unit": "s",
+      "hint": "Soft deadline before Flea's 30-second plugin timeout."
+    },
+    {
+      "key": "maxTargets",
+      "label": "Max files per run",
+      "type": "integer",
+      "min": 1,
+      "max": 512,
+      "step": 1,
+      "defaultValue": 64,
+      "hint": "Maximum number of files hashed in a single action."
+    },
+    {
+      "key": "maxTotalMiB",
+      "label": "Max total read size",
+      "type": "integer",
+      "min": 0,
+      "max": 65536,
+      "step": 256,
+      "defaultValue": 0,
+      "unit": "MiB",
+      "hint": "Optional cap on total bytes read per run (0 for no size cap within the timeout)."
+    }
+  ]
+}
